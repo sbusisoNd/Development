@@ -132,13 +132,19 @@
             <!-- Filter Options -->
             <div class="flex flex-wrap gap-4 justify-center mb-12">
                 <button onclick="filterProducts('all')" class="filter-btn bg-blue-500 px-6 py-2 rounded-full hover:bg-blue-600 transition">
-                    All Models
+                    All Products
+                </button>
+                <button onclick="filterProducts('iphone')" class="filter-btn bg-gray-700 px-6 py-2 rounded-full hover:bg-gray-600 transition">
+                    iPhones
                 </button>
                 <button onclick="filterProducts('pro')" class="filter-btn bg-gray-700 px-6 py-2 rounded-full hover:bg-gray-600 transition">
                     Pro Models
                 </button>
-                <button onclick="filterProducts('standard')" class="filter-btn bg-gray-700 px-6 py-2 rounded-full hover:bg-gray-600 transition">
-                    Standard Models
+                <button onclick="filterProducts('sneakers')" class="filter-btn bg-gray-700 px-6 py-2 rounded-full hover:bg-gray-600 transition">
+                    Sneakers
+                </button>
+                <button onclick="filterProducts('accessories')" class="filter-btn bg-gray-700 px-6 py-2 rounded-full hover:bg-gray-600 transition">
+                    Accessories
                 </button>
             </div>
             
@@ -291,24 +297,24 @@
             <h2 class="text-4xl md:text-5xl font-bold mb-8">Need Help?</h2>
             <p class="text-xl text-gray-300 mb-8">Our customer support team is ready to assist you</p>
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="glass p-6 rounded-xl">
+                <a href="tel:+27111234567" class="glass p-6 rounded-xl hover:bg-blue-500/20 transition cursor-pointer">
                     <div class="text-4xl mb-4">📞</div>
                     <h4 class="font-bold mb-2">Call Us</h4>
                     <p class="text-gray-400">+27 11 123 4567</p>
                     <p class="text-sm text-gray-500">Mon-Sat: 9AM-6PM</p>
-                </div>
-                <div class="glass p-6 rounded-xl">
+                </a>
+                <a href="https://wa.me/27821234567" target="_blank" class="glass p-6 rounded-xl hover:bg-green-500/20 transition cursor-pointer">
                     <div class="text-4xl mb-4">💬</div>
                     <h4 class="font-bold mb-2">WhatsApp</h4>
                     <p class="text-gray-400">+27 82 123 4567</p>
                     <p class="text-sm text-gray-500">Quick responses</p>
-                </div>
-                <div class="glass p-6 rounded-xl">
+                </a>
+                <a href="mailto:sales@iphonestoreza.co.za" class="glass p-6 rounded-xl hover:bg-orange-500/20 transition cursor-pointer">
                     <div class="text-4xl mb-4">✉️</div>
                     <h4 class="font-bold mb-2">Email</h4>
                     <p class="text-gray-400">sales@iphonestoreza.co.za</p>
                     <p class="text-sm text-gray-500">24hr response</p>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -348,9 +354,9 @@
                     <h4 class="font-bold mb-4">Legal</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
-                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" onclick="openRefundPolicy(); return false;" class="hover:text-white">Refund Policy</a></li>
                         <li><a href="#" class="hover:text-white">Shipping Policy</a></li>
-                        <li><a href="#" class="hover:text-white">Refund Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
                     </ul>
                 </div>
             </div>
@@ -516,10 +522,13 @@
                                 <div class="flex-1">
                                     <div class="flex items-center gap-2 mb-1">
                                         <span class="text-2xl">💰</span>
-                                        <h4 class="font-bold">Layaway Plan</h4>
+                                        <h4 class="font-bold">Laybye Plan</h4>
                                     </div>
-                                    <p class="text-sm text-gray-400">Pay over 3-6 months (subject to approval)</p>
+                                    <p class="text-sm text-gray-400">Pay 30% now, then 6 monthly payments</p>
                                 </div>
+                                <button onclick="(event) => { event.stopPropagation(); openLayawayModal(); }" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-sm font-bold transition">
+                                    View Plan
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -572,6 +581,19 @@
                                     <span>Total:</span>
                                     <span id="review-total" class="text-blue-400">R 0</span>
                                 </div>
+                                <div id="layaway-payment-info" class="hidden bg-green-900/30 border border-green-600 rounded p-3 mt-3">
+                                    <p class="text-sm font-bold text-green-400 mb-2">💰 Laybye Payment Breakdown:</p>
+                                    <div class="text-sm space-y-1">
+                                        <div class="flex justify-between">
+                                            <span>Amount Due Today (30% Deposit Only):</span>
+                                            <span id="layaway-pay-today" class="font-bold text-green-400">R 0</span>
+                                        </div>
+                                        <div class="flex justify-between text-gray-400">
+                                            <span>Monthly Payment × 6:</span>
+                                            <span id="layaway-monthly-amount" class="font-bold">R 0</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -579,7 +601,8 @@
                         <div class="flex items-start gap-3">
                             <input type="checkbox" id="terms-checkbox" class="mt-1">
                             <label for="terms-checkbox" class="text-sm text-gray-400">
-                                I agree to the <a href="#" class="text-blue-400 hover:underline">Terms & Conditions</a> and 
+                                I agree to the <a href="#" class="text-blue-400 hover:underline">Terms & Conditions</a>, 
+                                <a href="#" onclick="openRefundPolicy(); return false;" class="text-blue-400 hover:underline">Refund Policy</a> and 
                                 <a href="#" class="text-blue-400 hover:underline">Privacy Policy</a>
                             </label>
                         </div>
@@ -616,6 +639,214 @@
         </div>
     </div>
 
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="modal fixed inset-0 bg-black/90 z-50 items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-700 flex justify-between items-center sticky top-0 bg-gray-800 z-10">
+                <h2 id="product-modal-title" class="text-2xl font-bold">Product Details</h2>
+                <button onclick="closeProductModal()" class="text-3xl hover:text-red-500 transition">&times;</button>
+            </div>
+            
+            <div class="p-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Product Image/Icon -->
+                    <div class="flex items-center justify-center bg-gray-700 rounded-xl p-8">
+                        <div id="product-modal-emoji" class="text-9xl"></div>
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div>
+                        <h1 id="product-modal-name" class="text-3xl font-bold mb-2"></h1>
+                        <p id="product-modal-subtitle" class="text-gray-400 mb-4 text-lg"></p>
+                        
+                        <!-- Price -->
+                        <div class="mb-6">
+                            <span id="product-modal-price" class="text-4xl font-bold text-blue-400"></span>
+                        </div>
+                        
+                        <!-- Specifications -->
+                        <div class="bg-gray-700 rounded-lg p-6 mb-6">
+                            <h3 class="text-xl font-bold mb-4">Specifications</h3>
+                            <div id="product-modal-specs" class="space-y-3 text-gray-300">
+                                <!-- Specs will be inserted here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex gap-3">
+                            <button onclick="addProductToCart()" id="add-to-cart-modal-btn" class="flex-1 bg-blue-500 hover:bg-blue-600 py-4 rounded-lg font-bold transition">
+                                🛒 Add to Cart
+                            </button>
+                            <button onclick="buyProductNow()" class="flex-1 bg-green-500 hover:bg-green-600 py-4 rounded-lg font-bold transition">
+                                ⚡ Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Laybye Plan Modal -->
+    <div id="layaway-modal" class="modal fixed inset-0 bg-black/90 z-50 items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-700 flex justify-between items-center sticky top-0 bg-gray-800 z-10">
+                <h2 class="text-2xl font-bold">💰 Laybye Plan Details</h2>
+                <button onclick="closeLayawayModal()" class="text-3xl hover:text-red-500 transition">&times;</button>
+            </div>
+            
+            <div class="p-8 space-y-6">
+                <!-- Payment Breakdown -->
+                <div class="bg-blue-900/30 border border-blue-600 rounded-lg p-6">
+                    <h3 class="text-xl font-bold text-blue-400 mb-4">Payment Breakdown</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>Order Total:</span>
+                            <span id="layaway-total" class="font-bold">R 0</span>
+                        </div>
+                        <div class="flex justify-between bg-green-900/30 p-2 rounded">
+                            <span>Initial Deposit (30%) - PAY NOW:</span>
+                            <span id="layaway-deposit" class="font-bold text-green-400">R 0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Remaining Balance:</span>
+                            <span id="layaway-balance" class="font-bold">R 0</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold border-t border-gray-600 pt-2">
+                            <span>Monthly Payment (6 months):</span>
+                            <span id="layaway-monthly" class="text-blue-400">R 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Schedule -->
+                <div class="bg-gray-700 rounded-lg p-6">
+                    <h3 class="text-lg font-bold mb-4">📅 Laybye Payment Schedule</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between p-2 bg-gray-600 rounded">
+                            <span>Month 0 (Today):</span>
+                            <span class="font-bold text-green-400">Deposit <span id="schedule-deposit">R 0</span></span>
+                        </div>
+                        <div id="layaway-schedule" class="space-y-2">
+                            <!-- Monthly payments will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="bg-gray-700 rounded-lg p-6 space-y-3">
+                    <h3 class="font-bold text-lg mb-3">📋 Laybye Terms</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex gap-2">
+                            <span class="text-green-400">💳</span>
+                            <span>Pay 30% deposit today - Only charged this amount now</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-blue-400">✓</span>
+                            <span>6 equal monthly payments for remaining 70%</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-blue-400">✓</span>
+                            <span>Item will be reserved for 6 months</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-red-400">⚠️</span>
+                            <span>Cancellation Fee: 20% of deposit will be retained</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-blue-400">✓</span>
+                            <span>Approval required (48-72 hours)</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-blue-400">✓</span>
+                            <span>Payment reminders sent via email/SMS each month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cancellation Policy -->
+                <div class="bg-red-900/20 border border-red-600 rounded-lg p-4">
+                    <h4 class="font-bold text-red-400 mb-2">❌ Cancellation Policy</h4>
+                    <p class="text-sm">If you cancel your laybye plan anytime during the 6 months:</p>
+                    <ul class="text-sm space-y-1 mt-2 ml-4">
+                        <li>• 20% of your deposit is kept as cancellation fee</li>
+                        <li>• 80% of deposit refunded to original payment method</li>
+                        <li>• Item returned to regular inventory</li>
+                    </ul>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="closeLayawayModal()" class="flex-1 bg-gray-600 hover:bg-gray-500 py-3 rounded-lg font-bold transition">
+                        Back
+                    </button>
+                    <button onclick="acceptLayaway()" class="flex-1 bg-green-500 hover:bg-green-600 py-3 rounded-lg font-bold transition">
+                        Accept & Pay 30% Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Refund Policy Modal -->
+    <div id="refund-policy-modal" class="modal fixed inset-0 bg-black/90 z-50 items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-700 flex justify-between items-center sticky top-0 bg-gray-800 z-10">
+                <h2 class="text-2xl font-bold">Refund & Return Policy</h2>
+                <button onclick="closeRefundPolicy()" class="text-3xl hover:text-red-500 transition">&times;</button>
+            </div>
+            
+            <div class="p-8 space-y-6 text-gray-300">
+                <div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">📱 iPhones & Electronics</h3>
+                    <ul class="space-y-2 ml-4">
+                        <li>✓ 30-day return guarantee</li>
+                        <li>✓ Product must be in original condition</li>
+                        <li>✓ Original packaging and receipt required</li>
+                        <li>✓ Full refund or replacement available</li>
+                        <li>✓ Return shipping covered by us</li>
+                    </ul>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-6">
+                    <h3 class="text-xl font-bold text-orange-400 mb-3">👟 Sneakers</h3>
+                    <ul class="space-y-2 ml-4">
+                        <li>✓ 14-day return window (NOT 30 days)</li>
+                        <li>✓ Shoes must be unworn and in original condition</li>
+                        <li>✓ Receipt or proof of purchase REQUIRED</li>
+                        <li>✓ Original box and packaging must be intact</li>
+                        <li>✓ Refund processed within 5-7 business days</li>
+                        <li>✓ Return shipping must be paid by customer</li>
+                    </ul>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-6">
+                    <h3 class="text-xl font-bold text-green-400 mb-3">🛡️ Accessories</h3>
+                    <ul class="space-y-2 ml-4">
+                        <li>✓ 30-day return guarantee</li>
+                        <li>✓ Unopened/unused items only</li>
+                        <li>✓ Receipt required</li>
+                        <li>✓ Full refund available</li>
+                        <li>✓ Return shipping covered</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-red-900/30 border border-red-600 rounded-lg p-4 mt-6">
+                    <h4 class="font-bold text-red-400 mb-2">⚠️ Important Notes:</h4>
+                    <ul class="space-y-1 text-sm ml-4">
+                        <li>• Damaged or worn items cannot be returned</li>
+                        <li>• Receipt is mandatory for all returns</li>
+                        <li>• No refunds on clearance items</li>
+                        <li>• Refunds issued to original payment method</li>
+                    </ul>
+                </div>
+                
+                <button onclick="closeRefundPolicy()" class="w-full bg-blue-500 hover:bg-blue-600 py-3 rounded-lg font-bold transition mt-6">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Login Modal -->
     <div id="login-modal" class="modal fixed inset-0 bg-black/90 z-50 items-center justify-center p-4">
         <div class="bg-gray-800 rounded-2xl max-w-md w-full p-8">
@@ -641,16 +872,323 @@
     <script>
         // Product data
         const products = [
-            { id: 1, model: 'iPhone 16 Pro Max', storage: '256GB', price: 28999, color: 'Natural Titanium', emoji: '📱', category: 'pro' },
-            { id: 2, model: 'iPhone 16 Pro', storage: '256GB', price: 25999, color: 'Desert Titanium', emoji: '📱', category: 'pro' },
-            { id: 3, model: 'iPhone 16 Plus', storage: '256GB', price: 22999, color: 'Ultramarine', emoji: '📱', category: 'standard' },
-            { id: 4, model: 'iPhone 16', storage: '128GB', price: 18999, color: 'Teal', emoji: '📱', category: 'standard' },
-            { id: 5, model: 'iPhone 15', storage: '128GB', price: 15999, color: 'Pink', emoji: '📱', category: 'standard' },
-            { id: 6, model: 'iPhone 14', storage: '128GB', price: 12999, color: 'Midnight', emoji: '📱', category: 'standard' }
+            { 
+                id: 1, 
+                model: 'iPhone 16 Pro Max', 
+                storage: '256GB', 
+                price: 28999, 
+                color: 'Natural Titanium', 
+                emoji: '📱', 
+                category: 'iphone',
+                type: 'phone',
+                specs: {
+                    'Display': '6.9" Super Retina XDR',
+                    'Processor': 'A18 Pro',
+                    'RAM': '8GB',
+                    'Camera': '48MP Main + 12MP Ultra Wide',
+                    'Battery': '4,685 mAh',
+                    'Charging': 'USB-C, Fast Charging',
+                    'OS': 'iOS 18'
+                }
+            },
+            { 
+                id: 2, 
+                model: 'iPhone 16 Pro', 
+                storage: '256GB', 
+                price: 25999, 
+                color: 'Desert Titanium', 
+                emoji: '📱', 
+                category: 'iphone',
+                type: 'phone',
+                specs: {
+                    'Display': '6.3" Super Retina XDR',
+                    'Processor': 'A18 Pro',
+                    'RAM': '8GB',
+                    'Camera': '48MP Main + 12MP Ultra Wide',
+                    'Battery': '3,582 mAh',
+                    'Charging': 'USB-C, Fast Charging',
+                    'OS': 'iOS 18'
+                }
+            },
+            { 
+                id: 3, 
+                model: 'iPhone 16 Plus', 
+                storage: '256GB', 
+                price: 22999, 
+                color: 'Ultramarine', 
+                emoji: '📱', 
+                category: 'iphone',
+                type: 'phone',
+                specs: {
+                    'Display': '6.7" Liquid Retina',
+                    'Processor': 'A18',
+                    'RAM': '8GB',
+                    'Camera': '48MP Main + 12MP Ultra Wide',
+                    'Battery': '4,605 mAh',
+                    'Charging': 'USB-C, Fast Charging',
+                    'OS': 'iOS 18'
+                }
+            },
+            { 
+                id: 4, 
+                model: 'iPhone 16', 
+                storage: '128GB', 
+                price: 18999, 
+                color: 'Teal', 
+                emoji: '📱', 
+                category: 'iphone',
+                type: 'phone',
+                specs: {
+                    'Display': '6.1" Liquid Retina',
+                    'Processor': 'A18',
+                    'RAM': '8GB',
+                    'Camera': '48MP Main + 12MP Ultra Wide',
+                    'Battery': '3,582 mAh',
+                    'Charging': 'USB-C, Fast Charging',
+                    'OS': 'iOS 18'
+                }
+            },
+            { 
+                id: 5, 
+                model: 'iPhone 15', 
+                storage: '128GB', 
+                price: 15999, 
+                color: 'Pink', 
+                emoji: '📱', 
+                category: 'iphone',
+                type: 'phone',
+                specs: {
+                    'Display': '6.1" Liquid Retina',
+                    'Processor': 'A16 Bionic',
+                    'RAM': '6GB',
+                    'Camera': '48MP Main + 12MP Ultra Wide',
+                    'Battery': '3,349 mAh',
+                    'Charging': 'USB-C, Fast Charging',
+                    'OS': 'iOS 17'
+                }
+            },
+            { 
+                id: 6, 
+                model: 'iPhone 14', 
+                storage: '128GB', 
+                price: 12999, 
+                color: 'Midnight', 
+                emoji: '📱', 
+                category: 'iphone',
+                type: 'phone',
+                specs: {
+                    'Display': '6.1" Super Retina XDR',
+                    'Processor': 'A15 Bionic',
+                    'RAM': '6GB',
+                    'Camera': '12MP Main + 12MP Ultra Wide',
+                    'Battery': '3,279 mAh',
+                    'Charging': 'Lightning, Fast Charging',
+                    'OS': 'iOS 16'
+                }
+            },
+            {
+                id: 7,
+                model: 'Nike Air Jordan 1 Retro',
+                price: 3299,
+                color: 'Black/Red',
+                emoji: '👟',
+                category: 'sneakers',
+                type: 'sneaker',
+                specs: {
+                    'Brand': 'Nike',
+                    'Model': 'Air Jordan 1 Retro High OG',
+                    'Size Range': 'US 5-14',
+                    'Material': 'Leather & Textile',
+                    'Cushioning': 'Air Unit',
+                    'Weight': 'Approx 400g',
+                    'Warranty': '1 Year'
+                }
+            },
+            {
+                id: 8,
+                model: 'Adidas Ultraboost 23',
+                price: 2799,
+                color: 'White/Blue',
+                emoji: '👟',
+                category: 'sneakers',
+                type: 'sneaker',
+                specs: {
+                    'Brand': 'Adidas',
+                    'Model': 'Ultraboost 23',
+                    'Size Range': 'UK 3.5-13',
+                    'Material': 'Primeknit + Boost',
+                    'Cushioning': 'Boost + EVA',
+                    'Weight': 'Approx 320g',
+                    'Warranty': '2 Years'
+                }
+            },
+            {
+                id: 9,
+                model: 'Puma RS-X',
+                price: 2499,
+                color: 'Black/White',
+                emoji: '👟',
+                category: 'sneakers',
+                type: 'sneaker',
+                specs: {
+                    'Brand': 'Puma',
+                    'Model': 'RS-X Sneaker',
+                    'Size Range': 'EU 35-46',
+                    'Material': 'Suede & Mesh',
+                    'Cushioning': 'RS Foam',
+                    'Weight': 'Approx 300g',
+                    'Warranty': '1 Year'
+                }
+            },
+            {
+                id: 10,
+                model: 'New Balance 990v6',
+                price: 2999,
+                color: 'Grey/Navy',
+                emoji: '👟',
+                category: 'sneakers',
+                type: 'sneaker',
+                specs: {
+                    'Brand': 'New Balance',
+                    'Model': '990v6',
+                    'Size Range': 'US 5-14',
+                    'Material': 'Premium Suede',
+                    'Cushioning': 'ENCAP + Fresh Foam',
+                    'Weight': 'Approx 380g',
+                    'Warranty': '1 Year'
+                }
+            },
+            {
+                id: 11,
+                model: 'AirPods Pro (2nd Gen)',
+                price: 4999,
+                color: 'White',
+                emoji: '🎧',
+                category: 'accessories',
+                type: 'accessory',
+                specs: {
+                    'Type': 'True Wireless Earbuds',
+                    'Active Noise Cancellation': 'Yes',
+                    'Battery Life': '6 hours + 30 hours case',
+                    'Charging': 'USB-C',
+                    'Transparency Mode': 'Yes',
+                    'Water Resistance': 'IPX4',
+                    'Warranty': '1 Year'
+                }
+            },
+            {
+                id: 12,
+                model: 'AirPods Max',
+                price: 12999,
+                color: 'Silver',
+                emoji: '🎧',
+                category: 'accessories',
+                type: 'accessory',
+                specs: {
+                    'Type': 'Over-Ear Headphones',
+                    'Active Noise Cancellation': 'Yes',
+                    'Battery Life': '20 hours',
+                    'Charging': 'USB-C',
+                    'Spatial Audio': 'Yes',
+                    'Design': 'Premium Aluminum',
+                    'Warranty': '1 Year'
+                }
+            },
+            {
+                id: 13,
+                model: 'USB-C Fast Charger 20W',
+                price: 499,
+                color: 'White',
+                emoji: '🔌',
+                category: 'accessories',
+                type: 'accessory',
+                specs: {
+                    'Power Output': '20W',
+                    'Input': 'AC 100-240V',
+                    'Output': 'USB-C',
+                    'Fast Charging': 'Compatible with iPhone 15+',
+                    'Safety': 'Multiple protection features',
+                    'Length': 'Wall charger',
+                    'Warranty': '2 Years'
+                }
+            },
+            {
+                id: 14,
+                model: 'USB-C Cable 2m',
+                price: 299,
+                color: 'White',
+                emoji: '📱',
+                category: 'accessories',
+                type: 'accessory',
+                specs: {
+                    'Length': '2 meters',
+                    'Connector': 'USB-C to USB-C',
+                    'Charging Speed': 'Fast Charging',
+                    'Data Transfer': 'Yes',
+                    'Material': 'Braided Nylon',
+                    'Compatibility': 'iPhone 15+ & Android',
+                    'Warranty': '1 Year'
+                }
+            },
+            {
+                id: 15,
+                model: 'Tempered Glass Screen Protector',
+                price: 249,
+                color: 'Clear',
+                emoji: '🛡️',
+                category: 'accessories',
+                type: 'accessory',
+                specs: {
+                    'Material': '9H Tempered Glass',
+                    'Compatibility': 'All iPhone Models',
+                    'Clarity': '99.99% HD Clear',
+                    'Installation': 'Bubble-free',
+                    'Package': '2 Pieces',
+                    'Thickness': '0.3mm',
+                    'Warranty': '1 Year'
+                }
+            },
+            {
+                id: 16,
+                model: 'Premium Phone Case',
+                price: 399,
+                color: 'Black/Clear',
+                emoji: '📲',
+                category: 'accessories',
+                type: 'accessory',
+                specs: {
+                    'Material': 'TPU + Polycarbonate',
+                    'Drop Protection': 'Up to 2m',
+                    'Camera Protection': 'Raised bezels',
+                    'Compatibility': 'iPhone 15/16 Series',
+                    'Design': 'Slim & Lightweight',
+                    'Grip': 'Textured sides',
+                    'Warranty': '1 Year'
+                }
+            },
+            {
+                id: 17,
+                model: 'Wireless Power Bank 20000mAh',
+                price: 1299,
+                color: 'Black',
+                emoji: '🔋',
+                category: 'accessories',
+                type: 'accessory',
+                specs: {
+                    'Capacity': '20000mAh',
+                    'Wireless Charging': 'Yes (15W)',
+                    'Wired Output': 'USB-C + USB-A',
+                    'Input': 'USB-C',
+                    'Fast Charging': 'Yes',
+                    'LED Display': 'Digital',
+                    'Warranty': '1 Year'
+                }
+            }
         ];
 
         let cart = [];
         let currentFilter = 'all';
+        let currentProduct = null;
         let checkoutData = {
             shipping: {},
             payment: null
@@ -659,30 +1197,141 @@
         // Render products
         function renderProducts() {
             const grid = document.getElementById('products-grid');
-            const filteredProducts = currentFilter === 'all' 
-                ? products 
-                : products.filter(p => p.category === currentFilter);
+            let filteredProducts = products;
+            
+            if (currentFilter === 'all') {
+                filteredProducts = products;
+            } else if (currentFilter === 'pro') {
+                filteredProducts = products.filter(p => p.type === 'phone' && (p.id === 1 || p.id === 2));
+            } else {
+                filteredProducts = products.filter(p => p.category === currentFilter);
+            }
 
             grid.innerHTML = filteredProducts.map(product => `
-                <div class="product-card glass rounded-2xl overflow-hidden">
+                <div class="product-card glass rounded-2xl overflow-hidden cursor-pointer" onclick="openProductModal(${product.id})">
                     <div class="p-8">
                         <div class="text-7xl text-center mb-6">${product.emoji}</div>
-                        <h3 class="text-2xl font-bold mb-2">${product.model}</h3>
-                        <p class="text-gray-400 mb-1">${product.storage} • ${product.color}</p>
+                        <h3 class="text-2xl font-bold mb-2 hover:text-blue-400 transition">${product.model}</h3>
+                        <p class="text-gray-400 mb-1">${product.color}${product.storage ? ' • ' + product.storage : ''}</p>
                         <div class="mt-6 mb-6">
                             <span class="text-4xl font-bold text-blue-400">R ${product.price.toLocaleString()}</span>
                         </div>
-                        <button onclick="addToCart(${product.id})" 
+                        <button onclick="(event) => { event.stopPropagation(); addToCart(${product.id}); }" 
                             class="w-full bg-blue-500 hover:bg-blue-600 py-3 rounded-xl font-bold transition">
                             🛒 Add to Cart
                         </button>
-                        <button onclick="buyNow(${product.id})" 
+                        <button onclick="(event) => { event.stopPropagation(); buyNow(${product.id}); }" 
                             class="w-full mt-2 bg-green-500 hover:bg-green-600 py-3 rounded-xl font-bold transition">
                             ⚡ Buy Now
                         </button>
                     </div>
                 </div>
             `).join('');
+        }
+
+        // Open product details modal
+        function openProductModal(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            if (!currentProduct) return;
+            
+            document.getElementById('product-modal-emoji').textContent = currentProduct.emoji;
+            document.getElementById('product-modal-title').textContent = currentProduct.model;
+            document.getElementById('product-modal-name').textContent = currentProduct.model;
+            document.getElementById('product-modal-subtitle').textContent = currentProduct.color + (currentProduct.storage ? ' • ' + currentProduct.storage : '');
+            document.getElementById('product-modal-price').textContent = 'R ' + currentProduct.price.toLocaleString();
+            
+            // Render specs
+            const specsHtml = Object.entries(currentProduct.specs)
+                .map(([key, value]) => `
+                    <div class="flex justify-between border-b border-gray-600 pb-2">
+                        <span class="font-semibold">${key}:</span>
+                        <span>${value}</span>
+                    </div>
+                `)
+                .join('');
+            document.getElementById('product-modal-specs').innerHTML = specsHtml;
+            
+            document.getElementById('product-modal').classList.add('active');
+        }
+
+        // Close product modal
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.remove('active');
+            currentProduct = null;
+        }
+
+        // Open refund policy modal
+        function openRefundPolicy() {
+            document.getElementById('refund-policy-modal').classList.add('active');
+        }
+
+        // Close refund policy modal
+        function closeRefundPolicy() {
+            document.getElementById('refund-policy-modal').classList.remove('active');
+        }
+
+        // Open layaway modal
+        function openLayawayModal() {
+            const { subtotal, delivery, total } = calculateTotals();
+            const deposit = Math.round(total * 0.30); // 30% deposit
+            const balance = total - deposit;
+            const monthlyPayment = Math.round(balance / 6);
+
+            // Update modal with calculations
+            document.getElementById('layaway-total').textContent = `R ${total.toLocaleString()}`;
+            document.getElementById('layaway-deposit').textContent = `R ${deposit.toLocaleString()}`;
+            document.getElementById('layaway-balance').textContent = `R ${balance.toLocaleString()}`;
+            document.getElementById('layaway-monthly').textContent = `R ${monthlyPayment.toLocaleString()}`;
+            document.getElementById('schedule-deposit').textContent = `R ${deposit.toLocaleString()}`;
+
+            // Generate payment schedule
+            let schedule = '';
+            for (let i = 1; i <= 6; i++) {
+                const paymentDate = new Date();
+                paymentDate.setMonth(paymentDate.getMonth() + i);
+                const monthName = paymentDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+                schedule += `
+                    <div class="flex justify-between p-2 bg-gray-600 rounded">
+                        <span>Month ${i} (${monthName}):</span>
+                        <span class="font-bold">R ${monthlyPayment.toLocaleString()}</span>
+                    </div>
+                `;
+            }
+            document.getElementById('layaway-schedule').innerHTML = schedule;
+
+            document.getElementById('layaway-modal').classList.add('active');
+        }
+
+        // Close layaway modal
+        function closeLayawayModal() {
+            document.getElementById('layaway-modal').classList.remove('active');
+        }
+
+        // Accept layaway plan and continue
+        function acceptLayaway() {
+            const { subtotal, delivery, total } = calculateTotals();
+            const deposit = Math.round(total * 0.30);
+            
+            checkoutData.layawayDeposit = deposit;
+            checkoutData.layawayTotal = total;
+            closeLayawayModal();
+            // Payment is already selected via selectPayment('layaway')
+        }
+
+        // Add product from modal to cart
+        function addProductToCart() {
+            if (currentProduct) {
+                addToCart(currentProduct.id);
+                closeProductModal();
+            }
+        }
+
+        // Buy product from modal
+        function buyProductNow() {
+            if (currentProduct) {
+                buyNow(currentProduct.id);
+                closeProductModal();
+            }
         }
 
         // Filter products
@@ -872,6 +1521,18 @@
                 return;
             }
             
+            // Collect card details if card payment is selected
+            if (checkoutData.payment === 'card') {
+                const cardInputs = document.querySelectorAll('#card-details input');
+                if (cardInputs[0].value === '' || cardInputs[1].value === '' || cardInputs[2].value === '') {
+                    alert('Please fill in all card details (Card Number, MM/YY, CVV)');
+                    return;
+                }
+                checkoutData.cardNumber = cardInputs[0].value;
+                checkoutData.cardExpiry = cardInputs[1].value;
+                checkoutData.cardCVV = cardInputs[2].value;
+            }
+            
             updateOrderReview();
             showStep(3);
         }
@@ -917,7 +1578,12 @@
             document.getElementById(`payment-${method}`).checked = true;
             
             // Show/hide card details
-            document.getElementById('card-details').classList.toggle('hidden', method !== 'card');
+            const cardDetails = document.getElementById('card-details');
+            if (method === 'card') {
+                cardDetails.classList.remove('hidden');
+            } else {
+                cardDetails.classList.add('hidden');
+            }
             
             // Enable continue button
             document.getElementById('payment-continue-btn').disabled = false;
@@ -950,14 +1616,41 @@
                 'card': '💳 Credit/Debit Card',
                 'eft': '🏦 EFT / Bank Transfer',
                 'snapscan': '📱 SnapScan / Zapper',
-                'layaway': '💰 Layaway Plan'
+                'layaway': '💰 Laybye Plan'
             };
-            document.getElementById('payment-review').textContent = paymentMethods[checkoutData.payment] || 'Not selected';
+            let paymentInfo = paymentMethods[checkoutData.payment] || 'Not selected';
+            
+            // Add masked card number if card payment
+            if (checkoutData.payment === 'card' && checkoutData.cardNumber) {
+                const lastFour = checkoutData.cardNumber.slice(-4);
+                paymentInfo += `<br><span class="text-sm text-gray-400">Card ending in: •••• •••• •••• ${lastFour}</span>`;
+            }
+
+            // Add laybye details if laybye payment
+            if (checkoutData.payment === 'layaway' && checkoutData.layawayDeposit) {
+                const monthlyPayment = Math.round((checkoutData.layawayTotal - checkoutData.layawayDeposit) / 6);
+                paymentInfo += `<br><span class="text-sm text-green-400 font-bold">You will be charged NOW: R ${checkoutData.layawayDeposit.toLocaleString()} (30% deposit)</span>`;
+                paymentInfo += `<br><span class="text-sm text-gray-400">Then Monthly: R ${monthlyPayment.toLocaleString()} × 6 months</span>`;
+                paymentInfo += `<br><span class="text-xs text-red-400">Cancellation Fee: 20% of deposit</span>`;
+            }
+            
+            document.getElementById('payment-review').innerHTML = paymentInfo;
             
             // Totals
             document.getElementById('review-subtotal').textContent = `R ${subtotal.toLocaleString()}`;
             document.getElementById('review-delivery').textContent = delivery === 0 ? 'FREE' : `R ${delivery}`;
             document.getElementById('review-total').textContent = `R ${total.toLocaleString()}`;
+
+            // Show layaway breakdown if layaway is selected
+            const layawayInfo = document.getElementById('layaway-payment-info');
+            if (checkoutData.payment === 'layaway' && checkoutData.layawayDeposit) {
+                layawayInfo.classList.remove('hidden');
+                const monthlyPayment = Math.round((checkoutData.layawayTotal - checkoutData.layawayDeposit) / 6);
+                document.getElementById('layaway-pay-today').textContent = `R ${checkoutData.layawayDeposit.toLocaleString()}`;
+                document.getElementById('layaway-monthly-amount').textContent = `R ${monthlyPayment.toLocaleString()}`;
+            } else {
+                layawayInfo.classList.add('hidden');
+            }
         }
 
         // Enable/disable place order button based on terms checkbox
@@ -981,6 +1674,22 @@
             document.getElementById('order-number').textContent = orderNumber;
             document.getElementById('confirmation-email').textContent = checkoutData.shipping.email;
             
+            // Update message for layaway orders
+            const successModalTitle = document.querySelector('#success-modal h2');
+            const estimatedDelivery = document.querySelector('#success-modal .text-sm.text-gray-400');
+            
+            if (checkoutData.payment === 'layaway') {
+                successModalTitle.textContent = 'Laybye Plan Activated! ✅';
+                const monthlyPayment = Math.round((checkoutData.layawayTotal - checkoutData.layawayDeposit) / 6);
+                estimatedDelivery.innerHTML = `<p class="text-sm text-gray-400 mb-2">Laybye Approval: <span class="font-bold text-white">48-72 hours</span></p>
+                <p class="text-sm text-green-400 font-bold">Deposit Charged: R ${checkoutData.layawayDeposit.toLocaleString()} (TODAY)</p>
+                <p class="text-sm text-gray-400">Next monthly payment: <span class="font-bold text-white">R ${monthlyPayment.toLocaleString()} due in 1 month</span></p>
+                <p class="text-sm text-yellow-400 mt-2">⚠️ Payment reminders will be sent via email each month.</p>`;
+            } else {
+                successModalTitle.textContent = 'Order Confirmed!';
+                estimatedDelivery.innerHTML = `<p class="text-sm text-gray-400 mt-4">Estimated delivery: <span class="font-bold text-white">2-5 business days</span></p>`;
+            }
+            
             closeCheckout();
             document.getElementById('success-modal').classList.add('active');
             
@@ -992,6 +1701,10 @@
             checkoutData = { shipping: {}, payment: null };
             document.getElementById('shipping-form').reset();
             document.getElementById('terms-checkbox').checked = false;
+            
+            // Clear card inputs for security
+            const cardInputs = document.querySelectorAll('#card-details input');
+            cardInputs.forEach(input => input.value = '');
         }
 
         // Close success modal
